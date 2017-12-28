@@ -16,6 +16,16 @@ The implementations in this repository are built on top of the [Miscreant] misus
 
 ![STREAM Diagram](https://miscreant.io/images/stream.svg)
 
+**STREAM** is a a construction which, when combined with **AES-SIV** or **AES-PMAC-SIV**, provides online/streaming [authenticated encryption] and defends against reordering and truncation attacks.
+
+The algorithm was designed by cryptographer [Phil Rogaway] and is described in the paper [Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance]  in which it is formally proven to have the properties of a nonce-based online authenticated encryption (nOAE) construction (see Section 7, p. 18).
+
+For more information, please see the [STREAM information in the Miscreant Wiki][STREAM].
+
 NOTE: As **XSTREAM** derives a unique symmetric key every time the KDF is invoked, and also supports an optional salt value passed directly to HKDF, the `N` parameter passed to the underlying **STREAM** construction is fixed to all-zeroes.
 
-The API is explicitly designed to prevent encrypting more than one message under the same ephemeral key.
+The XSTREAM API is explicitly designed to prevent encrypting more than one message under the same ephemeral key.
+
+[authenticated encryption]: https://en.wikipedia.org/wiki/Authenticated_encryption
+[Phil Rogaway]: http://web.cs.ucdavis.edu/~rogaway/
+[Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance]: https://eprint.iacr.org/2015/189.pdf
