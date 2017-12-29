@@ -8,15 +8,15 @@ The implementations in this repository are built on top of the [Miscreant] misus
 [AES-SIV]: https://github.com/miscreant/miscreant/wiki/AES-SIV
 [AES-PMAC-SIV]: https://github.com/miscreant/miscreant/wiki/AES-PMAC-SIV
 
-### Key Derivation Function
+## Key Derivation Function
 
 ![XSTREAM KDF Diagram](https://miscreant.io/images/xstream-kdf.svg)
 
-### [STREAM] Construction
+## STREAM Construction
 
 ![STREAM Diagram](https://miscreant.io/images/stream.svg)
 
-**STREAM** is a a construction which, when combined with **AES-SIV** or **AES-PMAC-SIV**, provides online/streaming [authenticated encryption] and defends against reordering and truncation attacks.
+[STREAM] is a a construction which, when combined with **AES-SIV** or **AES-PMAC-SIV**, provides online/streaming [authenticated encryption] and defends against reordering and truncation attacks.
 
 The algorithm was designed by cryptographer [Phil Rogaway] and is described in the paper [Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance]  in which it is formally proven to have the properties of a nonce-based online authenticated encryption (nOAE) construction (see Section 7, p. 18).
 
@@ -25,6 +25,13 @@ For more information, please see the [STREAM page in the Miscreant Wiki][STREAM]
 NOTE: As **XSTREAM** derives a unique symmetric key every time the KDF is invoked, and also supports an optional salt value passed directly to HKDF, the `N` parameter passed to the underlying **STREAM** construction is fixed to all-zeroes.
 
 The XSTREAM API is explicitly designed to prevent encrypting more than one message under the same ephemeral key.
+
+## Variants
+
+There are two variants of XSTREAM, both providing a 128-bit security level:
+
+* **XSTREAM_X25519_HKDF_SHA256_AES128_SIV**: X25519 key agreement, HKDF-SHA-256 key derivation, AES-128-SIV encryption
+* **XSTREAM_X25519_HKDF_SHA256_AES128_PMAC_SIV**: X25519 key agreement, HKDF-SHA-256 key derivation, AES-128-PMAC-SIV encryption
 
 [authenticated encryption]: https://en.wikipedia.org/wiki/Authenticated_encryption
 [Phil Rogaway]: http://web.cs.ucdavis.edu/~rogaway/
