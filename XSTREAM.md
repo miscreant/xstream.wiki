@@ -43,6 +43,8 @@ There are two variants of XSTREAM, both providing a 128-bit security level:
 * **XSTREAM_X25519_HKDF_SHA256_AES128_SIV**: X25519 key agreement, HKDF-SHA-256 key derivation, AES-128-SIV encryption
 * **XSTREAM_X25519_HKDF_SHA256_AES128_PMAC_SIV**: X25519 key agreement, HKDF-SHA-256 key derivation, AES-128-PMAC-SIV encryption
 
+XSTREAM constructions providing security levels higher than 128-bit are not presently specified, however it would be possible using the X448 elliptic curve for key agreement along with HKDF-SHA-512 for key derivation and AES-SIV/AES-PMAC-SIV in conjunction with AES-256.
+
 [authenticated encryption]: https://en.wikipedia.org/wiki/Authenticated_encryption
 [Phil Rogaway]: http://web.cs.ucdavis.edu/~rogaway/
 [Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance]: https://eprint.iacr.org/2015/189.pdf
