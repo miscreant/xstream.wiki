@@ -40,7 +40,7 @@ The XSTREAM API is explicitly designed to prevent encrypting more than one messa
 
 There are two variants of **XSTREAM**, both providing a 128-bit security level:
 
-* **XSTREAM_X25519_HKDF_SHA256_AES128_SIV**:
+* **XSTREAM_X25519_HKDF_SHA256_AES128_SIV**
   * Key Agreement: X25519
   * KDF: HMAC-SHA-256
   * Symmetric Cipher: AES-128-SIV
