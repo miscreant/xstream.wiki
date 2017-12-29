@@ -12,6 +12,16 @@ The implementations in this repository are built on top of the [Miscreant] misus
 
 ![XSTREAM KDF Diagram](https://miscreant.io/images/xstream-kdf.svg)
 
+### Inputs
+
+* Public Key (`P`): X25519 public key of the recipient
+* Salt (optional): Additional domain separation string to pass to HKDF
+
+### Outputs
+
+* Ephemeral Public Key (`E`): Random X25519 public key used to decrypt message
+* Derived Symmetric Key (`k`): Uniformly random symmetric key to be used in conjunction with [STREAM] (as E<sub>k</sub> in the STREAM diagram below)
+
 ## STREAM Construction
 
 ![STREAM Diagram](https://miscreant.io/images/stream.svg)
