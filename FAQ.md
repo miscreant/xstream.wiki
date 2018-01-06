@@ -12,7 +12,7 @@ A: No, please don't do this. XSTREAM is designed to encrypt data-at-rest and is 
 
 A: Though randomly generating an ephemeral key every time should theoretically prevent nonce reuse, random number generators can fail, particularly on IoT platforms which Miscreant and **XSTREAM** aim to target. For example, the internal state of a cryptographically secure random number generator may be duplicated, reset, and/or reused accidentally, resulting in generation of duplicate ephemeral keys. We strive to use secure OS-provided random number generators in this library which in theory should be continuously reseeded, but bugs happen and using a nonce reuse misuse resistant construction provides for a belt-and-suspenders approach.
 
-Nonce reuse misuse resistance is important because constructions like `crypto_box()`, despite sometimes being described as "misuse resistant", fail catastrophically in these conditions, leaking the XOR of the plaintexts and also leaking the Poly1305 authentication key. For more information, see the Miscreant [Wiki page on nonce reuse misuse resistance](https://github.com/miscreant/miscreant/wiki/Nonce-Reuse-Misuse-Resistance).
+Nonce reuse misuse resistance is important because constructions like `crypto_box()`, despite sometimes being described as "misuse resistant", fail catastrophically in these conditions, leaking the XOR of the plaintexts and also leaking the Poly1305 authentication key. For more information, see the [Miscreant Wiki page on nonce reuse misuse resistance](https://github.com/miscreant/miscreant/wiki/Nonce-Reuse-Misuse-Resistance).
 
 ### 4. Q: Why don't you use the Noise protocol instead of your own bespoke key exchange?
 
