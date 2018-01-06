@@ -32,6 +32,6 @@ We've received bits of feedback from cryptographers but the design has not been 
 
 A: Only if you pronounce NaCl as "salt". Hopefully the answer is no.
 
-### 7: Q: Who designed **XSTREAM**?
+### 8: Q: Who designed **XSTREAM**?
 
 **XSTREAM** was created by Tony Arcieri.
