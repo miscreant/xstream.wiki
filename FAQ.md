@@ -28,6 +28,10 @@ A: **XSTREAM** is inspired by the `crypto_box()` construction from NaCl (a.k.a. 
 
 We've received bits of feedback from cryptographers but the design has not been thoroughly reviewed. If you are a cryptographer or other security-oriented academic interested in this, please get in touch.
 
+### 7: Q: Is the name really supposed to be pronounced "extreme"?
+
+A: Only if you pronounce NaCl as "salt". Hopefully the answer is no.
+
 ### 7: Q: Who designed **XSTREAM**?
 
 **XSTREAM** was created by Tony Arcieri.
